@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIHANS Profilo - Dhaka, Bangladesh</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Bangladesh Theme Colors */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            font-family: 'Segoe UI', 'Kalpurush', 'Siyam Rupali', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #006A4E 0%, #006A4E 20%, #F42A41 20%, #F42A41 100%);
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Bangladeshi Flag Pattern Background */
+        .bd-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            opacity: 0.1;
+            background: 
+                radial-gradient(circle at 20% 80%, #006A4E 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, #F42A41 0%, transparent 50%);
+        }
+
+        /* Header with Bangladesh Theme */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            background: rgba(0, 106, 78, 0.95);
+            color: #fff;
+            padding: 15px 0;
+            text-align: center;
+            z-index: 1000;
+            box-shadow: 0 5px 30px rgba(0, 106, 78, 0.3);
+            backdrop-filter: blur(15px);
+            border-bottom: 3px solid #F42A41;
+            animation: slideDown 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .bd-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .bd-flag {
+            width: 40px;
+            height: 25px;
+            background: #006A4E;
+            position: relative;
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(244, 42, 65, 0.5);
+        }
+
+        .bd-flag::before {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #F42A41;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .logo {
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #006A4E, #F42A41);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-shadow: 0 5px 15px rgba(0, 106, 78, 0.3);
+        }
+
+        .location-tag {
+            display: inline-block;
+            background: rgba(244, 42, 65, 0.2);
+            color: #FFD700;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-top: 5px;
+            border: 1px solid rgba(244, 42, 65, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 5px rgba(244, 42, 65, 0.3); }
+            50% { box-shadow: 0 0 20px rgba(244, 42, 65, 0.6); }
+        }
+
+        nav {
+            margin-top: 15px;
+        }
+
+        nav a {
+            color: #FFD700;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: 2px solid rgba(244, 42, 65, 0.3);
+        }
+
+        nav a:hover {
+            background: rgba(244, 42, 65, 0.9);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(244, 42, 65, 0.4);
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            padding: 120px 50px 50px 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        section h2 {
+            font-size: 3em;
+            margin-bottom: 30px;
+            color: #FFD700;
+            text-align: center;
+            position: relative;
+            padding-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #006A4E, #F42A41);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        #about {
+            background: rgba(0, 106, 78, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            max-width: 1200px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            border-radius: 20px;
+            border-left: 5px solid #F42A41;
+        }
+
+        .profile-img {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            border: 5px solid #006A4E;
+            box-shadow: 0 0 30px rgba(244, 42, 65, 0.5);
+            overflow: hidden;
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .bd-highlight {
+            color: #FFD700;
+            font-weight: bold;
+        }
+
+        /* Videos Section */
+        #videos {
+            background: rgba(244, 42, 65, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .videos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1300px;
+        }
+
+        .video-container {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid #006A4E;
+            transition: all 0.3s ease;
+        }
+
+        .video-container:hover {
+            transform: translateY(-10px);
+            border-color: #F42A41;
+            box-shadow: 0 20px 40px rgba(244, 42, 65, 0.3);
+        }
+
+        .video-thumbnail {
+            height: 200px;
+            background: linear-gradient(45deg, #006A4E, #F42A41);
+            position: relative;
+        }
+
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 106, 78, 0.9);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .video-info {
+            padding: 20px;
+        }
+
+        /* Contact Section */
+        #contact {
+            background: rgba(0, 106, 78, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-container {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 800px;
+            width: 100%;
+            border: 2px solid #F42A41;
+        }
+
+        .bd-contact {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(0, 106, 78, 0.3);
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .bd-contact:hover {
+            transform: translateX(10px);
+            background: rgba(244, 42, 65, 0.3);
+        }
+
+        .bd-contact i {
+            font-size: 24px;
+            color: #FFD700;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #006A4E 0%, #F42A41 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            position: relative;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .bangladeshi {
+            color: #FFD700;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-img {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .videos {
+                grid-template-columns: 1fr;
+            }
+            
+            section {
+                padding: 120px 20px 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Bangladeshi Background -->
+    <div class="bd-bg"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="bd-header">
+            <div class="bd-flag"></div>
+            <h1 class="logo">NIHANS Profilo</h1>
+            <div class="bd-flag"></div>
+        </div>
+        <div class="location-tag">
+            <i class="fas fa-map-marker-alt"></i> Dhaka, Bangladesh
+        </div>
+        <nav>
+            <a href="#about"><i class="fas fa-user"></i> About</a>
+            <a href="#videos"><i class="fas fa-video"></i> Videos</a>
+            <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+        </nav>
+    </header>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About NIHANS</h2>
+        <p>Bangladeshi Educator & Content Creator from Dhaka</p>
+        <div class="about-content">
+            <div class="profile-img">
+                <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="NIHANS - Sudipto X">
+            </div>
+            <div class="about-text">
+                <h3><span class="bd-highlight">সুধীপ্ত এক্স (NIHANS)</span></h3>
+                <p>Hello from <span class="bd-highlight">Dhaka, Bangladesh</span>! I'm Sudipto X, known as NIHANS, a passionate educator and content creator based in the heart of Bangladesh.</p>
+                <p>As a <span class="bd-highlight">Bangladeshi student and educator</span>, I understand the challenges students face in our education system. That's why I create study materials that are specifically designed for Bangladeshi students - focusing on our curriculum, our language, and our unique learning needs.</p>
+                <p>My mission is to make quality education accessible to every student in Bangladesh, regardless of their location or background. I create content in both <span class="bd-highlight">Bangla and English</span> to reach students across the country.</p>
+                <p>Specialties: HSC/SSC Exam Preparation, Admission Test Guides, Skill Development for Bangladeshi Students</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section id="videos">
+        <h2>Bangladeshi Study Videos</h2>
+        <p>Study materials specifically designed for Bangladeshi students</p>
+        <div class="videos">
+            <div class="video-container">
+                <div class="video-thumbnail">
+                    <div class="play-btn">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3><i class="fas fa-graduation-cap"></i> HSC Physics গুরুত্বপূর্ণ অধ্যায়</h3>
+                    <p>Complete guide to important chapters for HSC Physics exam with Bangladeshi curriculum focus.</p>
+                    <p><strong>Language:</strong> বাংলা</p>
+                </div>
+            </div>
+            
+            <div class="video-container">
+                <div class="video-thumbnail">
+                    <div class="play-btn">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3><i class="fas fa-calculator"></i> গণিত শর্টকার্ট টেকনিক</h3>
+                    <p>Mathematics shortcut techniques for quick problem solving in exams.</p>
+                    <p><strong>Language:</strong> বাংলা</p>
+                </div>
+            </div>
+            
+            <div class="video-container">
+                <div class="video-thumbnail">
+                    <div class="play-btn">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3><i class="fas fa-laptop-code"></i> DU Admission Test Preparation</h3>
+                    <p>Complete guide for Dhaka University admission test with previous year questions.</p>
+                    <p><strong>Language:</strong> English/Bangla</p>
+                </div>
+            </div>
+            
+            <div class="video-container">
+                <div class="video-thumbnail">
+                    <div class="play-btn">
+                        <i class="fas fa-book"></i>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3><i class="fas fa-book"></i> SSC English Grammar Complete</h3>
+                    <p>All grammar rules for SSC English with examples and practice questions.</p>
+                    <p><strong>Language:</strong> বাংলা</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>যোগাযোগ করুন</h2>
+        <p>বাংলাদেশের শিক্ষার্থীদের জন্য তৈরি কনটেন্ট সম্পর্কে জানতে চাইলে যোগাযোগ করুন</p>
+        <div class="contact-container">
+            <div class="bd-contact">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <h3>ইমেইল</h3>
+                    <p>nihan7690@gmail.com</p>
+                </div>
+            </div>
+            
+            <div class="bd-contact">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                    <h3>ঠিকানা</h3>
+                    <p>Dhaka, Bangladesh</p>
+                </div>
+            </div>
+            
+            <div class="bd-contact">
+                <i class="fas fa-language"></i>
+                <div>
+                    <h3>ভাষা</h3>
+                    <p>বাংলা ও ইংরেজি</p>
+                </div>
+            </div>
+            
+            <div class="bd-contact">
+                <i class="fas fa-clock"></i>
+                <div>
+                    <h3>যোগাযোগের সময়</h3>
+                    <p>বাংলাদেশ সময় অনুযায়ী (GMT+6)</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; text-align: center;">
+                <h3>সোশ্যাল মিডিয়া</h3>
+                <div style="display: flex; justify-content: center; gap: 20px; margin-top: 15px;">
+                    <a href="#" style="color: #FFD700; font-size: 24px;"><i class="fab fa-facebook"></i></a>
+                    <a href="#" style="color: #FFD700; font-size: 24px;"><i class="fab fa-youtube"></i></a>
+                    <a href="#" style="color: #FFD700; font-size: 24px;"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3>শিক্ষাই আলো</h3>
+            <p>"Education is Light" - Creating quality educational content for Bangladeshi students</p>
+            <p>© ২০২৪ NIHANS Profilo. All rights reserved.</p>
+            <p class="bangladeshi">Made with ❤️ in Dhaka, Bangladesh</p>
+            <p>Contact: +8801XXXXXXXXX (Bangladeshi Number)</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Play button animation
+        document.querySelectorAll('.play-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-play"></i>';
+                    alert('Video player would open! This is a demo website.');
+                }, 1000);
+            });
+        });
+
+        // Show Bangladesh time
+        function showBdTime() {
+            const bdTime = new Date().toLocaleString('en-BD', {
+                timeZone: 'Asia/Dhaka',
+                hour12: true,
+                hour: 'numeric',
+                minute: 'numeric',
+                second: 'numeric'
+            });
+            document.getElementById('bd-time').textContent = `Bangladesh Time: ${bdTime}`;
+        }
+        
+        setInterval(showBdTime, 1000);
+        showBdTime();
+    </script>
+</body>
+</html>
